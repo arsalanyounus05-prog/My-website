@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goodie Blast</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background: #ffcc00;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    header p {
+      margin: 5px 0 0 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* Logo and Est box */
+    .logo-est {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      text-align: center;
+    }
+
+    .logo-est img {
+      width: 60px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .logo-est span {
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .packs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 40px 20px 20px 20px;
+    }
+
+    .pack {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .pack:hover {
+      transform: scale(1.05);
+    }
+
+    .pack h2 {
+      margin: 10px 0;
+      font-size: 1.4rem;
+    }
+
+    .pack p {
+      font-size: 1rem;
+      margin: 10px 0 20px 0;
+    }
+
+    .choose-btn {
+      background: #ff6600;
+      color: #fff;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .choose-btn:hover {
+      background: #e65c00;
+    }
+
+    .customize {
+      text-align: center;
+      padding: 40px 20px 20px 20px;
+    }
+
+    .customize h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    /* FAQ Section */
+    .faq {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .faq h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .faq-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      font-size: 1rem;
+      padding: 10px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 10px;
+      max-width: 300px;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .faq-item.expanded {
+      border-radius: 12px;
+      width: 300px;
+      height: auto;
+      padding: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .packs {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .faq-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-est">
+      <img src="https://via.placeholder.com/60" alt="Goodie Blast Logo">
+      <span>Est. 2026</span>
+    </div>
+    <h1>Your Perfect Bundle Awaits!</h1>
+    <p>These are affiliate links from Amazon. I may earn a commission if you buy. Not extra cost to you!</p>
+  </header>
+
+  <!-- Packs Section -->
+  <section class="packs">
+    <div class="pack">
+      <h2>The Fun Mix (12-pack)</h2>
+      <p>A delightful assortment of goodies for everyday fun!</p>
+      <button class="choose-btn">Choose Me!</button>
+    </div>
+    <div class="pack" style="transform: scale(1.1);">
+      <h2>The Jumbo Blast (24-pack)</h2>
+      <p>Our biggest pack with tons of fun items for everyone!</p>
+      <button class="choose-btn">Choose Me!</button>
+    </div>
+    <div class="pack">
+      <h2>The Zap Pack (15-pack)</h2>
+      <p>A medium pack with exciting surprises to zap your day!</p>
+      <button class="choose-btn">Choose Me!</button>
+    </div>
+  </section>
+
+  <!-- Customize Your Own Section -->
+  <section class="customize">
+    <h2>Customize Your Own!</h2>
+    <p>Create your perfect bundle by picking your favorite goodies. Mix and match from thousands of options!</p>
+    <p>Perfect for gifts, parties, or just treating yourself. The sky's the limit!</p>
+    <p>Choose what fits your style and budget!</p>
+    <div class="pack">
+      <h2>Build-A-Bag</h2>
+      <p>Select your own goodies and create your unique pack!</p>
+      <button class="choose-btn">Choose Me!</button>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <h2>FAQ</h2>
+    <div class="faq-container">
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        Is this website free of inappropriate things and pop-ups?
+        <div class="faq-answer">Yes! We keep things kid friendly and appropriate just for you!</div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        Are the prices worth it?
+        <div class="faq-answer">YOU decide the price! The amount of toys you buy from us, decides on your price!</div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)" style="flex-basis: 100%;">
+        Where do I do returns?
+        <div class="faq-answer">Go to the Amazon return & Orders page to process your return. <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=G6E3B2E8QPHQ88KF" target="_blank">Click here</a></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleFAQ(element) {
+      element.classList.toggle('expanded');
+    }
+  </script>
+
+</body>
+</html>
